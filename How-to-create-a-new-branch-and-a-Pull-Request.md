@@ -37,11 +37,10 @@ If your branch is 0 commit behind **dev** (output would be like `0 2`) then you 
 
 2. Squash your commits into one with interactive rebase: `git rebase -i HEAD~${number_of_commits_on_your_branch}`. It will make the rebase on the dev branch easier. The _number_of_commit_on_your_branch_ is provided in the output at previous step (2 in this exemple)._
 You will have something like this:
+<p align="center"><img src="img/rebase-i_00.png"></p>
 
-![Rebase interactive initial state](https://s3.amazonaws.com/dev.beautifulatlas.com/uploads/142d57d6-aa79-4003-bb2a-3c34bca4eb0e/be57d982-0251-4f75-bbd0-e66778743964/image.png)
 Pick the last commit and replace **pick **by **squash **or **s **on all other commit
-
-![Rebase interactive after changing pick to s (for squash)](https://s3.amazonaws.com/dev.beautifulatlas.com/uploads/142d57d6-aa79-4003-bb2a-3c34bca4eb0e/241839b3-b38f-40f6-9aae-f2e9fe66fda0/image.png)
+<p align="center"><img src="img/rebase-i_01.png"></p>
 
 3. Then `git push -f` to rewrite your remote commit history. It's ok to push force since it's your branch: no one else is working on this branch. There is no alternative to push force, if try normal `git push`, you will have an error saying that the tip of your branch is behind. Which is normal since you squashed your commit into one.
 4. Fetch the commits done on **dev** that are ahead of your branch: `git fetch --all`
