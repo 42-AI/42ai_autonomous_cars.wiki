@@ -50,13 +50,13 @@ Pick the last commit and replace **pick** by **squash** or **s** on all other co
 5. Fetch the commits done on **dev** that are ahead of your branch: `git fetch --all`
 6. Then rebase your branch on the tip of the **dev** branch: `git rebase origin/dev`
 7. Resolves your conflicts if you have some. This is where it can be tricky. If you don't know how to solve git conflicts, RTFM. If there is conflict to resolve you will get something like this:
-<p align="center"><img src="img/rebase_with_conflict.png"></p>
+INSERT PICTURE HERE
 Here the file race.py has conflict that needs to be resolved.
 If at some points you are not sure if you have resolved all conflict, you can `git status` anytime during the rebase:
-<p align="center"><img src="img/status-during-rebase.png"></p>
+INSERT PICTURE HERE
 8. Once all conflict are solved :`git add . && git rebase --continue` (Do not `git commit` after `git add`, never `git commit` in the middle of rebase!). There is no specific message to tell you that the rebase is completed, if you have no error or conflict after the `git rebase --continue`, then all is good. (See picture below).
 9. When all is done you do a last `git push -f`
-<p align="center"><img src="img/rebase-completion.png"></p>
+INSERT PICTURE HERE
 10. You can run again a the `git rev-list ...` command from step 1. to check all is good. You should the following output : `0 1`
 
 Some additional remarks:
