@@ -50,10 +50,10 @@ Pick the last commit and replace **pick** by **squash** or **s** on all other co
 <p align="center"><img src="img/rebase_with_conflict.png"></p>
 Here the file race.py has conflict that needs to be resolved.
 If at some points you are not sure if you have resolved all conflict, you can `git status` anytime during the rebase:
-<p align="center"><img src="img/status_during_rebase.png"></p>
+<p align="center"><img src="img/status-during-rebase.png"></p>
 8. Once all conflict are solved :`git add . && git rebase --continue` (Do not `git commit` after `git add`, never `git commit` in the middle of rebase!). There is no specific message to tell you that the rebase is completed, if you have no error or conflict after the `git rebase --continue`, then all is good. (See picture below) 
 9. When all is done you do a last `git push -f`
-<p align="center"><img src="img/rebase_completion.png"></p>
+<p align="center"><img src="img/rebase-completion.png"></p>
 10. You can run again a the `git rev-list ...` command from step 1. to check all is good. You should the following output : `0 1`
 
 Some additional remarks:
