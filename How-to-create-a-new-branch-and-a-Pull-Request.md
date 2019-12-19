@@ -27,7 +27,8 @@ Push your work on the repository at least every day:
 
 
 ## Submit your work
-The procedure to submit your work (ie your branch) to a Pull Request is detailed here. The idea is to rebase your branch on the **dev** branch before submitting the Pull Request. A rebase is needed to updated your branch with all the modifications done the **dev** branch since your branch was created. It will put your branch ahead of **dev** so that you can perform an auto merge from the Pull Request
+The procedure to submit your work (ie your branch) to a Pull Request is detailed here. The idea is to rebase your branch on the **dev** branch before submitting the Pull Request. A rebase is needed to updated your branch with all the modifications done the **dev** branch since your branch was created. It will put your branch ahead of **dev**  (or **master** on the diagram below) so that you can perform an auto merge from the Pull Request.
+[[/img/rebase_schema.png|rebase_schema.png]]
 ### TLDR
 0. `git checkout your_branch` (if not already on your branch)
 1. `git add .` then `git commit -m "your_message_here"` then `git push`
