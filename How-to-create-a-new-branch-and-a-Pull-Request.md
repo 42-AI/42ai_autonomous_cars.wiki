@@ -30,8 +30,20 @@ Push your work on the repository at least every day:
 
 
 ## Submit your work
+### TLDR
+0. `git checkout your_branch` (if not already on your branch)
+1. `git add .` then `git commit -m "your_message_here"` then `git push`
+2. `git rev-list --left-right --count dev...branch_name`
+3. `git rebase -i HEAD~${number-of-commits-on-your-branch}`
+4. `git push -f`
+5. `git fetch --all`
+6. `git rebase origin/dev`
+7. Resolve conflicts if any
+8. `git add . && git rebase --continue`
+9. When the rebase is completed : `git push -f`
 
-The recommanded way of working :
+### Detailed version :
+0. Be sure you are on your branch : `git checkout your_branch`
 1. Push your work to the repository: `git add .` then `git commit -m "your_message_here"` then `git push`
 2. Check where your branch is compare to the dev branch:  
 `git rev-list --left-right --count dev...branch_name`  
