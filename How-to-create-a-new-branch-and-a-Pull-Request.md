@@ -14,8 +14,8 @@ To create a new branch:
 ## Your work
 
 * Do your work on that branch
-* Your branch should be related to a trello card and your work also. One card = One branch.
-* Do not do multiple card on a same branch
+* Your branch should be related to a trello card and your work also.
+* One card = One branch. Do not do multiple card on a same branch. Do not do multiple branch for a single card (the card is probably too big and must be splited)
 
 Commit your work often (at least every day, several time a day is better)
 * `git add .`
