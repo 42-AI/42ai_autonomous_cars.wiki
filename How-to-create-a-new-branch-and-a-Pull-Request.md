@@ -53,6 +53,7 @@ It's ok to push force since it's your branch: no one else is working on this bra
 6. Then rebase your branch on the tip of the **dev** branch: `git rebase origin/dev`
 7. Resolves your conflicts if you have some. This is where it can be tricky. If you don't know how to solve git conflicts, RTFM. If there is conflict to resolve you will get something like this:
 <p align="center"><img src="img/rebase-i_00.png"></p>
+
 Here the file race.py has conflict that needs to be resolved.
 If at some points you are not sure if you have resolved all conflict, you can `git status` anytime during the rebase:
 INSERT PICTURE HERE
