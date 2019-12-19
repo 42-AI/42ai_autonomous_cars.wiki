@@ -33,14 +33,15 @@ Push your work on the repository at least every day:
 
 The recommanded way of working :
 1. Push your work to the repository: `git add .` then `git commit -m "your_message_here"` then `git push`
-2. Check where your branch is compare to the dev branch: `git rev-list --left-right --count dev...branch_name`
-You will get the following output:
-`13 2`
+2. Check where your branch is compare to the dev branch:  
+`git rev-list --left-right --count dev...branch_name`  
+You will get something like this:  
+`13 2`  
 This output means: "Compared to **dev**, **your-branch** is 2 commits ahead and 13 commit behind". In other word, the **dev** branch has been changed by 13 commits since you created (or rebased) your branch.
 If your branch is 0 commit behind **dev** (output would be like `0 2`) then you can directly create the Pull Request (go to the next chapter). Otherwise, you can't auto merge into **dev**. You have to first rebase your branch on **dev** and then create the pull request.
 
-3. Squash your commits into one with the interactive rebase: `git rebase -i HEAD~${number-of-commits-on-your-branch}`. It will make the rebase on the dev branch easier. The _number-of-commit-on-your-branch_ is provided in the output at previous step (2 in this exemple).
-You will have something like this:
+3. Squash your commits into one with the interactive rebase: `git rebase -i HEAD~${number-of-commits-on-your-branch}`. It will make the rebase on the dev branch easier. The _number-of-commit-on-your-branch_ is provided by the output of the previous step (`2` in this example).  
+You will have something like this:  
 <p align="center"><img src="img/rebase-i_00.png"></p>
 
 Pick the last commit and replace **pick** by **squash** or **s** on all other commit
