@@ -61,7 +61,7 @@ Pick the last commit and replace **pick** by **squash** or **s** on all other co
 It's ok to push force since it's your branch: no one else is working on this branch. There is no alternative to push force, if you try a normal `git push`, you will get an error saying that the tip of your branch is behind. Which is normal since you squashed your commit into one.
 5. Fetch the commits done on **dev** that are ahead of your branch: `git fetch --all`
 6. Then rebase your branch on the tip of the **dev** branch: `git rebase origin/dev`
-7. Resolves your conflicts if you have some. This is where it can be tricky. If you don't know how to solve git conflicts, [RTFM](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line). If there is conflict to resolve you will get something like this:
+7. Resolves your conflicts if you have some. This is where it can be tricky. If you don't know how to solve git conflicts, [RTFM](https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/resolving-a-merge-conflict-using-the-command-line) BUT do not `git commit` once conflicts are solved (see next steps). If there is conflict to resolve you will get something like this:
 [[/img/rebase_with_conflict.png|rebase_with_conflict.png]]  
 Here the file **race.py** has conflict that needs to be resolved.  
 If at some points you are not sure if you have resolved all conflict, you can `git status` anytime during the rebase:
