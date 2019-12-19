@@ -42,10 +42,9 @@ If your branch is 0 commit behind **dev** (output would be like `0 2`) then you 
 
 3. Squash your commits into one with the interactive rebase: `git rebase -i HEAD~${number-of-commits-on-your-branch}`. It will make the rebase on the dev branch easier. The _number-of-commit-on-your-branch_ is provided by the output of the previous step (`2` in this example).  
 You will have something like this:  
-<p align="center"><img src="img/rebase-i_00.png"></p>
-
+[[/img/rebase-i_00.png|rebase-i_00.png]]  
 Pick the last commit and replace **pick** by **squash** or **s** on all other commit
-<p align="center"><img src="img/rebase-i_01.png"></p>
+[[/img/rebase-i_01.png|rebase-i_01.png]]
 
 4. Then: `git push -f` to rewrite your remote commit history.  
 It's ok to push force since it's your branch: no one else is working on this branch. There is no alternative to push force, if you try a normal `git push`, you will get an error saying that the tip of your branch is behind. Which is normal since you squashed your commit into one.
