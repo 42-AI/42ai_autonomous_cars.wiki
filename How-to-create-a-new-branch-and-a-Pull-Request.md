@@ -47,11 +47,12 @@ You will have something like this:
 Pick the last commit and replace **pick** by **squash** or **s** on all other commit
 <p align="center"><img src="img/rebase-i_01.png"></p>
 
-4. Then `git push -f` to rewrite your remote commit history. It's ok to push force since it's your branch: no one else is working on this branch. There is no alternative to push force, if you try a normal `git push`, you will get an error saying that the tip of your branch is behind. Which is normal since you squashed your commit into one.
+4. Then: `git push -f` to rewrite your remote commit history.  
+It's ok to push force since it's your branch: no one else is working on this branch. There is no alternative to push force, if you try a normal `git push`, you will get an error saying that the tip of your branch is behind. Which is normal since you squashed your commit into one.
 5. Fetch the commits done on **dev** that are ahead of your branch: `git fetch --all`
 6. Then rebase your branch on the tip of the **dev** branch: `git rebase origin/dev`
 7. Resolves your conflicts if you have some. This is where it can be tricky. If you don't know how to solve git conflicts, RTFM. If there is conflict to resolve you will get something like this:
-INSERT PICTURE HERE
+<p align="center"><img src="img/rebase-i_00.png"></p>
 Here the file race.py has conflict that needs to be resolved.
 If at some points you are not sure if you have resolved all conflict, you can `git status` anytime during the rebase:
 INSERT PICTURE HERE
