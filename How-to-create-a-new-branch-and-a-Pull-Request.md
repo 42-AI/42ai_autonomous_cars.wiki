@@ -30,8 +30,8 @@ Push your work on the repository at least every day:
 The procedure to submit your work (ie your branch) to a Pull Request is detailed here. The idea is to rebase your branch on the **dev** branch before submitting the Pull Request. A rebase is needed to updated your branch with all the modifications done the **dev** branch since your branch was created. It will put your branch ahead of **dev**  (or **master** on the diagram below) so that you can perform an auto merge from the Pull Request.
 [[/img/rebase_schema.png|rebase_schema.png]]
 ### TLDR
-0. `git checkout your_branch` (if not already on your branch)
-1. `git add .` then `git commit -m "your_message_here"` then `git push`
+0. `git checkout dev && git pull`
+1. `git checkout your_branch` ; `git add .` ; `git commit -m "your message"` ; `git push` 
 2. `git rev-list --left-right --count dev...branch_name`
 3. `git rebase -i HEAD~${number-of-commits-on-your-branch}`
 4. `git push -f`
@@ -42,13 +42,17 @@ The procedure to submit your work (ie your branch) to a Pull Request is detailed
 9. When the rebase is completed : `git push -f`
 
 ### Detailed version :
-0. Be sure you are on your branch : `git checkout your_branch`
-1. Push your work to the repository: `git add .` then `git commit -m "your_message_here"` then `git push`
+0. Update the **dev** branch : `git checkout dev` and then `git pull`
+1. Checkout on your branch and push your latest changes (in case something go wrong during the rebase...) :  
+   - `git checkout your_branch`
+   - `git add .`
+   - `git commit -m "your message"`
+   - `git push`
 2. Check where your branch is compare to the dev branch:  
 `git rev-list --left-right --count dev...branch_name`  
 You will get something like this:  
 `13 2`  
-This output means: "Compared to **dev**, **your-branch** is 2 commits ahead and 13 commit behind". In other word, the **dev** branch has been changed by 13 commits since you created (or rebased) your branch.
+This output means: "Compared to **dev**, **your-branch** is 2 commits ahead and 13 commit behind". In other word, the **dev** branch has been changed by 13 commits since you created (or last rebased) your branch.
 If your branch is 0 commit behind **dev** (output would be like `0 2`) then you can directly create the Pull Request (go to the next chapter). Otherwise, you can't auto merge into **dev**. You have to first rebase your branch on **dev** and then create the pull request.
 
 3. Squash your commits into one with the interactive rebase: `git rebase -i HEAD~${number-of-commits-on-your-branch}`. It will make the rebase on the dev branch easier. The _number-of-commit-on-your-branch_ is provided by the output of the previous step (`2` in this example).  
